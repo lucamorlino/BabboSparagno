@@ -31,21 +31,28 @@
             margin-top: 0;
             margin-bottom: 25px;
         }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
         .istruzioni {
             background: #fdf2e9;
-            padding: 15px;
+            padding: 12px 15px;
             border-left: 4px solid #e67e22;
             border-radius: 4px;
-            font-size: 0.95em;
-            margin-bottom: 20px;
+            font-size: 0.9em;
+            margin-bottom: 10px;
         }
         textarea {
             width: 100%;
-            height: 160px;
+            height: 130px;
             padding: 12px;
             border: 1px solid #bdc3c7;
             border-radius: 8px;
-            font-size: 16px;
+            font-size: 15px;
             box-sizing: border-box;
             resize: vertical;
         }
@@ -53,7 +60,7 @@
             display: block;
             width: 100%;
             padding: 15px;
-            margin-top: 15px;
+            margin-top: 20px;
             background-color: #27ae60;
             color: white;
             border: none;
@@ -92,6 +99,14 @@
             color: #c0392b;
             font-weight: bold;
         }
+        .box-copia {
+            margin-top: 20px;
+            background: #f8f9f9;
+            border: 1px dashed #95a5a6;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
     </style>
 </head>
 <body>
@@ -100,16 +115,20 @@
     <h1>🎅 Babbo Sparagno</h1>
     <p class="subtitle">Il Secret Santa dove si risparmia sui regali in famiglia</p>
 
+    <label for="inputFamiglie">1. Partecipanti divisi per famiglia</label>
     <div class="istruzioni">
-        <strong>Come inserire i partecipanti:</strong><br>
         Scrivi <strong>una famiglia per riga</strong>, separando i nomi con una virgola.<br>
-        <em>Esempio:</em><br>
-        Marco, Giulia, Leo<br>
-        Zio Peppe, Zia Maria<br>
-        Cugino Luca
+        <em>Esempio:</em> Marco, Giulia, Leo (a capo) Zio Peppe, Zia Maria
     </div>
+    <textarea id="inputFamiglie" placeholder="Marco, Giulia, Leo&#10;Zio Peppe, Zia Maria&#10;Cugino Luca"></textarea>
 
-    <textarea id="inputFamiglie" placeholder="Inserisci qui le famiglie..."></textarea>
+    <label for="inputPassati">2. Coppie da evitare (anni passati - opzionale)</label>
+    <div class="istruzioni">
+        Scrivi <strong>una coppia per riga</strong> nel formato <code>Chi regala -> Chi riceve</code> (puoi usare <code>-></code>, <code>-</code> oppure una virgola).<br>
+        <em>Esempio:</em> Marco -> Zia Maria
+    </div>
+    <textarea id="inputPassati" style="height: 100px;" placeholder="Marco -> Zia Maria&#10;Giulia -> Cugino Luca"></textarea>
+
     <button onclick="eseguiSorteggio()">🎁 Estrai le coppie</button>
 
     <div id="errore"></div>
@@ -118,36 +137,43 @@
 
 <script>
 function eseguiSorteggio() {
-    const testo = document.getElementById('inputFamiglie').value.trim();
+    const testoFamiglie = document.getElementById('inputFamiglie').value.trim();
+    const testoPassati = document.getElementById('inputPassati').value.trim();
     const divErrore = document.getElementById('errore');
     const divRisultati = document.getElementById('risultati');
     
     divErrore.style.display = 'none';
     divRisultati.innerHTML = '';
 
-    if (!testo) {
+    if (!testoFamiglie) {
         mostraErrore("Inserisci almeno due famiglie per iniziare!");
         return;
     }
 
-    // 1. Parsing delle famiglie e creazione lista partecipanti
-    const righe = testo.split('\n').filter(r => r.trim() !== '');
+    // 1. Parsing delle famiglie
+    const righe = testoFamiglie.split('\n').filter(r => r.trim() !== '');
     let partecipanti = [];
     let conteggioFamiglie = {};
+    let nomiSet = new Set();
 
-    righe.forEach((riga, indexFamiglia) => {
-        const nomi = riga.split(',').map(n => n.trim()).filter(n => n !== '');
+    for (let indexFamiglia = 0; indexFamiglia < righe.length; indexFamiglia++) {
+        const nomi = righe[indexFamiglia].split(',').map(n => n.trim()).filter(n => n !== '');
         if (nomi.length > 0) {
             conteggioFamiglie[indexFamiglia] = nomi.length;
-            nomi.forEach(nome => {
-                partecipanti.push({ nome: nome, famiglia: indexFamiglia });
-            });
+            for (const nome of nomi) {
+                const nomeNorm = nome.toLowerCase();
+                if (nomiSet.has(nomeNorm)) {
+                    mostraErrore(`Attenzione: il nome "${nome}" compare due volte! Usa nomi univoci (es. aggiungi l'iniziale del cognome).`);
+                    return;
+                }
+                nomiSet.add(nomeNorm);
+                partecipanti.push({ nome: nome, nomeNorm: nomeNorm, famiglia: indexFamiglia });
+            }
         }
-    });
+    }
 
     const M = partecipanti.length;
 
-    // 2. Controlli matematici di fattibilità
     if (M < 2) {
         mostraErrore("Servono almeno 2 partecipanti totali.");
         return;
@@ -155,50 +181,104 @@ function eseguiSorteggio() {
 
     const maxInUnaFamiglia = Math.max(...Object.values(conteggioFamiglie));
     if (maxInUnaFamiglia > M / 2) {
-        mostraErrore("Impossibile fare il sorteggio: una famiglia ha più della metà dei partecipanti totali! Qualcuno finirebbe per forza in coppia con un parente.");
+        mostraErrore("Impossibile fare il sorteggio: una famiglia ha più della metà dei partecipanti totali!");
         return;
     }
 
-    // 3. Algoritmo di sorteggio con vincolo (mescolamento + verifica)
-    let destinatari = [...partecipanti];
-    let valido = false;
-    let tentativi = 0;
-
-    while (!valido && tentativi < 5000) {
-        tentativi++;
-        // Mescolamento Fisher-Yates
-        for (let i = destinatari.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [destinatari[i], destinatari[j]] = [destinatari[j], destinatari[i]];
-        }
-
-        // Verifica che nessuno regali a se stesso o alla propria famiglia
-        valido = true;
-        for (let i = 0; i < M; i++) {
-            if (partecipanti[i].famiglia === destinatari[i].famiglia) {
-                valido = false;
-                break;
+    // 2. Parsing delle coppie passate da evitare
+    let divieti = new Set();
+    if (testoPassati) {
+        const righePassate = testoPassati.split('\n').filter(r => r.trim() !== '');
+        righePassate.forEach(riga => {
+            // Supporta separatori: ->, ➔, -, ,
+            const parti = riga.split(/->|➔|-|,/).map(p => p.trim().toLowerCase()).filter(p => p !== '');
+            if (parti.length === 2) {
+                divieti.add(`${parti[0]}|${parti[1]}`);
             }
-        }
+        });
     }
 
-    if (!valido) {
-        mostraErrore("Non sono riuscito a trovare una combinazione valida. Riprova a cliccare!");
+    // 3. Algoritmo di ricerca con backtracking (trova sempre una soluzione se esiste)
+    const soluzione = trovaAbbinamentoValido(partecipanti, divieti);
+
+    if (!soluzione) {
+        mostraErrore("Nessuna combinazione possibile! I vincoli delle famiglie uniti alle coppie degli anni passati bloccano il sorteggio. Prova a rimuovere qualche coppia vecchia.");
         return;
     }
 
     // 4. Stampa dei risultati
     let htmlRisultati = '<h3>🎄 Ecco gli abbinamenti di Babbo Sparagno:</h3>';
+    let testoPerProssimoAnno = [];
+
     for (let i = 0; i < M; i++) {
+        const mittente = partecipanti[i].nome;
+        const destinatario = soluzione[i].nome;
+        testoPerProssimoAnno.push(`${mittente} -> ${destinatario}`);
+        
         htmlRisultati += `
             <div class="coppia">
-                <span><strong>${partecipanti[i].nome}</strong></span>
+                <span><strong>${mittente}</strong></span>
                 <span class="freccia">➔ fa il regalo a ➔</span>
-                <span><strong>${destinatari[i].nome}</strong></span>
+                <span><strong>${destinatario}</strong></span>
             </div>
         `;
     }
+
+    htmlRisultati += `
+        <div class="box-copia">
+            <strong>💾 Salva per l'anno prossimo:</strong><br>
+            Copia questo elenco e conservalo: l'anno prossimo potrai incollarlo direttamente nel campo "Coppie da evitare".
+            <textarea readonly style="height: 80px; margin-top: 8px; font-size: 13px;">${testoPerProssimoAnno.join('\n')}</textarea>
+        </div>
+    `;
+
     divRisultati.innerHTML = htmlRisultati;
+}
+
+// Algoritmo esatto con mescolamento casuale e backtracking
+function trovaAbbinamentoValido(partecipanti, divieti) {
+    const n = partecipanti.length;
+    const risultato = new Array(n).fill(null);
+    const usati = new Array(n).fill(false);
+
+    // Pre-calcola per ogni persona i possibili destinatari validi e li mescola
+    const candidatiPerPersona = partecipanti.map((mittente, idxMittente) => {
+        let validi = [];
+        for (let idxDest = 0; idxDest < n; idxDest++) {
+            const dest = partecipanti[idxDest];
+            const chiaveDivieto = `${mittente.nomeNorm}|${dest.nomeNorm}`;
+            if (idxMittente !== idxDest && mittente.famiglia !== dest.famiglia && !divieti.has(chiaveDivieto)) {
+                validi.push(idxDest);
+            }
+        }
+        // Mescolamento casuale (Fisher-Yates)
+        for (let i = validi.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [validi[i], validi[j]] = [validi[j], validi[i]];
+        }
+        return validi;
+    });
+
+    // Ordina l'elaborazione partendo da chi ha meno scelte (euristica MRV per velocità istantanea)
+    const ordine = Array.from({ length: n }, (_, i) => i)
+        .sort((a, b) => candidatiPerPersona[a].length - candidatiPerPersona[b].length);
+
+    function backtrack(step) {
+        if (step === n) return true;
+        const idxMittente = ordine[step];
+
+        for (const idxDest of candidatiPerPersona[idxMittente]) {
+            if (!usati[idxDest]) {
+                usati[idxDest] = true;
+                risultato[idxMittente] = partecipanti[idxDest];
+                if (backtrack(step + 1)) return true;
+                usati[idxDest] = false;
+            }
+        }
+        return false;
+    }
+
+    return backtrack(0) ? risultato : null;
 }
 
 function mostraErrore(messaggio) {
@@ -209,4 +289,3 @@ function mostraErrore(messaggio) {
 </script>
 
 </body>
-</html>
