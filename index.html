@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babbo Sparagno - Secret Santa di Famiglia</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f1ea;
+            color: #2c3e50;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 6px solid #c0392b;
+        }
+        h1 {
+            color: #c0392b;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+        .istruzioni {
+            background: #fdf2e9;
+            padding: 15px;
+            border-left: 4px solid #e67e22;
+            border-radius: 4px;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 160px;
+            padding: 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #219150;
+        }
+        #errore {
+            color: #c0392b;
+            background: #fadbd8;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 15px;
+            display: none;
+            font-weight: bold;
+        }
+        #risultati {
+            margin-top: 25px;
+        }
+        .coppia {
+            background: #ecf0f1;
+            padding: 12px 18px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1em;
+        }
+        .freccia {
+            color: #c0392b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎅 Babbo Sparagno</h1>
+    <p class="subtitle">Il Secret Santa dove si risparmia sui regali in famiglia</p>
+
+    <div class="istruzioni">
+        <strong>Come inserire i partecipanti:</strong><br>
+        Scrivi <strong>una famiglia per riga</strong>, separando i nomi con una virgola.<br>
+        <em>Esempio:</em><br>
+        Marco, Giulia, Leo<br>
+        Zio Peppe, Zia Maria<br>
+        Cugino Luca
+    </div>
+
+    <textarea id="inputFamiglie" placeholder="Inserisci qui le famiglie..."></textarea>
+    <button onclick="eseguiSorteggio()">🎁 Estrai le coppie</button>
+
+    <div id="errore"></div>
+    <div id="risultati"></div>
+</div>
+
+<script>
+function eseguiSorteggio() {
+    const testo = document.getElementById('inputFamiglie').value.trim();
+    const divErrore = document.getElementById('errore');
+    const divRisultati = document.getElementById('risultati');
+    
+    divErrore.style.display = 'none';
+    divRisultati.innerHTML = '';
+
+    if (!testo) {
+        mostraErrore("Inserisci almeno due famiglie per iniziare!");
+        return;
+    }
+
+    // 1. Parsing delle famiglie e creazione lista partecipanti
+    const righe = testo.split('\n').filter(r => r.trim() !== '');
+    let partecipanti = [];
+    let conteggioFamiglie = {};
+
+    righe.forEach((riga, indexFamiglia) => {
+        const nomi = riga.split(',').map(n => n.trim()).filter(n => n !== '');
+        if (nomi.length > 0) {
+            conteggioFamiglie[indexFamiglia] = nomi.length;
+            nomi.forEach(nome => {
+                partecipanti.push({ nome: nome, famiglia: indexFamiglia });
+            });
+        }
+    });
+
+    const M = partecipanti.length;
+
+    // 2. Controlli matematici di fattibilità
+    if (M < 2) {
+        mostraErrore("Servono almeno 2 partecipanti totali.");
+        return;
+    }
+
+    const maxInUnaFamiglia = Math.max(...Object.values(conteggioFamiglie));
+    if (maxInUnaFamiglia > M / 2) {
+        mostraErrore("Impossibile fare il sorteggio: una famiglia ha più della metà dei partecipanti totali! Qualcuno finirebbe per forza in coppia con un parente.");
+        return;
+    }
+
+    // 3. Algoritmo di sorteggio con vincolo (mescolamento + verifica)
+    let destinatari = [...partecipanti];
+    let valido = false;
+    let tentativi = 0;
+
+    while (!valido && tentativi < 5000) {
+        tentativi++;
+        // Mescolamento Fisher-Yates
+        for (let i = destinatari.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [destinatari[i], destinatari[j]] = [destinatari[j], destinatari[i]];
+        }
+
+        // Verifica che nessuno regali a se stesso o alla propria famiglia
+        valido = true;
+        for (let i = 0; i < M; i++) {
+            if (partecipanti[i].famiglia === destinatari[i].famiglia) {
+                valido = false;
+                break;
+            }
+        }
+    }
+
+    if (!valido) {
+        mostraErrore("Non sono riuscito a trovare una combinazione valida. Riprova a cliccare!");
+        return;
+    }
+
+    // 4. Stampa dei risultati
+    let htmlRisultati = '<h3>🎄 Ecco gli abbinamenti di Babbo Sparagno:</h3>';
+    for (let i = 0; i < M; i++) {
+        htmlRisultati += `
+            <div class="coppia">
+                <span><strong>${partecipanti[i].nome}</strong></span>
+                <span class="freccia">➔ fa il regalo a ➔</span>
+                <span><strong>${destinatari[i].nome}</strong></span>
+            </div>
+        `;
+    }
+    divRisultati.innerHTML = htmlRisultati;
+}
+
+function mostraErrore(messaggio) {
+    const divErrore = document.getElementById('errore');
+    divErrore.innerText = messaggio;
+    divErrore.style.display = 'block';
+}
+</script>
+
+</body>
+</html>
