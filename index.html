@@ -113,7 +113,7 @@
 
 <div class="container">
     <h1>🎅💰🌱 Babbo Sparagno</h1>
-    <p class="subtitle">Il Secret Santa all'italiana dove si evitano stress da regali e sprechi</p>
+    <p class="subtitle">Il Secret Santa all'italiana che dice no al consumismo e dove si evitano stress da regali e sprechi</p>
 
     <details class="guida">
         <summary>📖 Guida rapida: come funziona il sorteggio?</summary>
@@ -131,14 +131,14 @@
         Scrivi <strong>un partecipante per riga</strong>, se due o più persone non devono estrarsi tra loro inseriscili nella stessa riga separandoli con una virgola.<br>
         <em>Esempio:</em> Marco (a capo) Giulia (a capo) Zio Peppe, Zia Maria
     </div>
-    <textarea id="inputFamiglie" placeholder="Marco&#10 Giulia&#10;Zio Peppe, Zia Maria&#10"></textarea>
+    <textarea id="inputFamiglie" placeholder="Marco&#10;Giulia&#10;Zio Peppe, Zia Maria&#10;"></textarea>
 
     <label for="inputPassati">2. Coppie da evitare (anni passati - opzionale)</label>
     <div class="istruzioni">
         Scrivi <strong>una coppia per riga</strong> nel formato <code>Chi regala -> Chi riceve</code> (puoi usare <code>-></code>, <code>-</code> oppure una virgola).<br>
         <em>Esempio:</em> Marco -> Zia Maria
     </div>
-    <textarea id="inputPassati" style="height: 100px;" placeholder="Marco -> Zia Maria&#10;Giulia -> Cugino Luca"></textarea>
+    <textarea id="inputPassati" style="height: 100px;" placeholder="Marco -> Zia Maria&#10;Giulia -> Zio Peppe"></textarea>
 
     <button onclick="eseguiSorteggio()">🎁 Estrai le coppie</button>
 
