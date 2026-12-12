@@ -1,28 +1,32 @@
-# 🎅 Babbo Sparagno
+# 🎅💰🌱 Babbo Sparagno
 
-> *Perché a Natale siamo tutti più buoni, ma fino a un certo punto...*
+> *Perché a Natale siamo tutti più buoni, ma a che prezzo?*
 
-**Babbo Sparagno** è una web app leggera e senza server per organizzare il **Secret Santa tra famiglie** evitando sia i regali tra parenti stretti, sia i doppioni degli anni passati.
+**Babbo Sparagno** è una web app pensata per sorteggiare all'interno di un gruppo a chi fare il regalo a Natale e da chi riceverlo.
 
 ## 💡 La ratio (ovvero: perché nasce?)
-Quando si è tanti a Natale (zii, cugini, cognati, nipoti), fare un regalo a ciascuno significa aprire un mutuo entro Santo Stefano. 
-Ma soprattutto dividere lo sforzo economico in tante amenità oltre a fare un notevole sforzo cognitivo: a beneficiarne è solo il consumismo.
-Dopotutto abbiamo importato dagli Stati Uniti[^1] le peggio cose[^2], perché non una tradizione lodevole per una volta. 
+Quando si è tanti a Natale (zii, cugini, cognati, nipoti, amici, colleghi) fare un regalo a ciascuno significa aprire un mutuo e spesso ripiegare su cose di poco valore per rientrare nel budget. E di riflesso ricevere tante cose inutili da rifilare al primo che capita o peggio da cestinare direttamente.
 
-[^1]: In verità anche qui sembra siano arrivati per primi gli antichi romani https://www.fanpage.it/stile-e-trend/moda/babbo-natale-segreto-come-nato-e-quali-sono-le-storie-che-hanno-reso-questo-gioco-un-classico-natalizio/
-[^2]: https://www.ilpost.it/2026/12/06/elf-on-the-shelf/
+Insomma, spreco mentale e materiale senza fine: a beneficiarne è solo il consumismo.
 
-Con il metodo **Babbo Sparagno**:
-1. **Un regalo a testa:** ognuno compra un solo regalo pensato bene, invece di dieci pensierini di circostanza.
-2. **Niente regali in casa:** i membri dello stesso nucleo familiare non si sorteggiano tra loro (tra moglie e marito...).
-3. **Niente déjà-vu:** puoi inserire gli abbinamenti degli anni scorsi per evitare di fare il regalo sempre allo stesso cugino.
-4. **Zero tracciamento:** tutto avviene localmente nel browser di chi fa il sorteggio. Nessun dato viene salvato su server esterni o venduto agli elfi di Lapponia.
+Perché non concentrare tutti gli sforzi su un unico regalo, davvero pensato per il destinatario?
+Così facendo riduciamo stress, sprechi e salviamo lo spirito del Natale.
+
+Questa web app, ispirata al Secret Santa d'oltre oceano[^1] ma declinata all'italiana[^2], permette di:
+- **destinare** il tuo intero budget all'acquisto di un unico regalo anziché di sprecare soldi ed energie alla ricerca di tanti discutibili "pensierini";
+- **ricevere** un regalo solo sì, ma di sostanza, pensato con cura appositamente per te;
+- **sorteggiare** in modo rapido accoppiamenti *donatore-ricevente* con la possibilità di evitare che alcuni membri del gruppo vengano accoppiati e che si ripetano accoppiamenti passati;
+- fare tutto questo **senza tracciamento**: tutto avviene localmente nel browser di chi fa il sorteggio, nessun dato viene salvato su server esterni o venduto agli elfi di Lapponia.
+
+[^1] Abbiamo importato dagli Stati Uniti, anche se le radici potrebbero essere romane https://www.fanpage.it/stile-e-trend/moda/babbo-natale-segreto-come-nato-e-quali-sono-le-storie-che-hanno-reso-questo-gioco-un-classico-natalizio/, le peggio cose (https://www.ilpost.it/2026/12/06/elf-on-the-shelf/), perché non una tradizione lodevole per una volta. 
+
+[^2] *Sparagno* significa *risparmio*, ma qui inteso come parsimonia più che come bieca tirchieria.
+
 
 ## 🚀 Come si usa
-1. Apri la web app tramite il link di **https://lucamorlino.github.io/BabboSparagno/**.
-2. Inserisci i partecipanti scrivendo **una famiglia per riga** (nomi separati da virgola).
-3. *(Opzionale)* Incolla le **coppie degli anni passati** da escludere.
-4. Clicca su **Estrai le coppie** e salva l'elenco generato in fondo per il Natale prossimo!
+1. Apri la web app tramite il link [![Apri Babbo Sparagno](https://shields.io🎅_Apri_Babbo_Sparagno-D42426?style=for-the-badge)](https://lucamorlino.github.io/BabboSparagno/) e segui le istruzioni.
+2. Fissa un budget e comunica gli accoppiamenti a tutti i membri del gruppo.
+3. Goditi un Natale senza sprechi e senza stress.
 
 ## 🛠️ Tecnologie
 * HTML5, CSS3 e Vanilla JavaScript (zero dipendenze, funziona anche offline).
