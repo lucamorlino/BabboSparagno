@@ -15,7 +15,7 @@ Così facendo riduciamo stress, sprechi e salviamo lo spirito del Natale.
 Questa web app, ispirata al Secret Santa d'oltre oceano[^1] ma declinata all'italiana[^2], permette di:
 - **destinare** il tuo intero budget all'acquisto di un unico regalo anziché di sprecare soldi ed energie alla ricerca di tanti discutibili "pensierini";
 - **ricevere** un regalo solo sì, ma di sostanza, pensato con cura appositamente per te;
-- **sorteggiare** in modo rapido accoppiamenti *donatore-ricevente* con la possibilità di evitare che alcuni membri del gruppo vengano accoppiati e che si ripetano accoppiamenti passati;
+- **sorteggiare** in modo rapido accoppiamenti *donatore-ricevente* con la possibilità di evitare che alcuni membri del gruppo vengano accoppiati (es. moglie e marito) e che si ripetano accoppiamenti passati;
 - fare tutto questo **senza tracciamento**: tutto avviene localmente nel browser di chi fa il sorteggio, nessun dato viene salvato su server esterni o venduto agli elfi di Lapponia.
 
 [^1]: Abbiamo importato dagli Stati Uniti, anche se le radici potrebbero essere [romane](https://www.fanpage.it/stile-e-trend/moda/babbo-natale-segreto-come-nato-e-quali-sono-le-storie-che-hanno-reso-questo-gioco-un-classico-natalizio/), le [peggio cose](https://www.ilpost.it/2026/12/06/elf-on-the-shelf/), perché non una tradizione lodevole per una volta. 
