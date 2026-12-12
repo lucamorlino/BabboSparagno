@@ -18,13 +18,13 @@ Questa web app, ispirata al Secret Santa d'oltre oceano[^1] ma declinata all'ita
 - **sorteggiare** in modo rapido accoppiamenti *donatore-ricevente* con la possibilità di evitare che alcuni membri del gruppo vengano accoppiati e che si ripetano accoppiamenti passati;
 - fare tutto questo **senza tracciamento**: tutto avviene localmente nel browser di chi fa il sorteggio, nessun dato viene salvato su server esterni o venduto agli elfi di Lapponia.
 
-[^1] Abbiamo importato dagli Stati Uniti, anche se le radici potrebbero essere romane https://www.fanpage.it/stile-e-trend/moda/babbo-natale-segreto-come-nato-e-quali-sono-le-storie-che-hanno-reso-questo-gioco-un-classico-natalizio/, le peggio cose (https://www.ilpost.it/2026/12/06/elf-on-the-shelf/), perché non una tradizione lodevole per una volta. 
+[^1]: Abbiamo importato dagli Stati Uniti, anche se le radici potrebbero essere romane https://www.fanpage.it/stile-e-trend/moda/babbo-natale-segreto-come-nato-e-quali-sono-le-storie-che-hanno-reso-questo-gioco-un-classico-natalizio/, le peggio cose (https://www.ilpost.it/2026/12/06/elf-on-the-shelf/), perché non una tradizione lodevole per una volta. 
 
-[^2] *Sparagno* significa *risparmio*, ma qui inteso come parsimonia più che come bieca tirchieria.
+[^2]: *Sparagno* significa *risparmio*, ma qui inteso come parsimonia più che come bieca tirchieria.
 
 
 ## 🚀 Come si usa
-1. Apri la web app tramite il link [![Apri Babbo Sparagno](https://shields.io🎅_Apri_Babbo_Sparagno-D42426?style=for-the-badge)](https://lucamorlino.github.io/BabboSparagno/) e segui le istruzioni.
+1. [![Apri Babbo Sparagno](https://shields.io🎅_Apri_Babbo_Sparagno-D42426?style=for-the-badge)](https://lucamorlino.github.io/BabboSparagno/) e segui le istruzioni.
 2. Fissa un budget e comunica gli accoppiamenti a tutti i membri del gruppo.
 3. Goditi un Natale senza sprechi e senza stress.
 
